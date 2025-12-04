@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Nathalia ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ffb3c1;
+            --bg: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 30px;
+            opacity: 0;
+            transition: all 1s ease 0.5s;
+        }
+
+        .heart-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .heart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 77, 109, 0.6);
+        }
+
+        /* Área secreta que aparece depois do clique */
+        .hidden-content {
+            display: none;
+            margin-top: 20px;
+            animation: fadeIn 2s forwards;
+        }
+
+        .photo-frame {
+            width: 200px;
+            height: 200px;
+            background-color: white;
+            padding: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transform: rotate(-5deg);
+            margin: 0 auto 20px;
+            border-radius: 10px;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .message-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Animação inicial */
+        .show-elements h1, .show-elements p {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <div id="intro">
+            <h1>Oi, Nathalia!</h1>
+            <p>Tenho uma surpresa para você...</p>
+            <button class="heart-btn" onclick="startCelebration()">Clique Aqui ❤️</button>
+        </div>
+
+        <div id="celebration" class="hidden-content">
+            <h1>Feliz 21 Anos! 🎉</h1>
+            
+            <div class="photo-frame">
+                <img src="C:\Users\familia leno\Documents\presentes\foto_nat_e_lenon.jpeg" alt="Foto Nossa">
+            </div>
+
+            <div class="message-card">
+                <p>O código mais bonito que já vi não foi escrito em Python ou JS, mas sim no brilho do seu sorriso.</p>
+                <p>Te amo mil milhões! ❤️</p>
+                <small style="color: #ff4d6d; display: block; margin-top: 10px;">- Do seu Dev favorito</small>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animação de entrada ao carregar
+        window.onload = () => {
+            document.getElementById('intro').classList.add('show-elements');
+        };
+
+        function startCelebration() {
+            const intro = document.getElementById('intro');
+            const celebration = document.getElementById('celebration');
+
+            // Esconde a intro
+            intro.style.display = 'none';
+            
+            // Mostra a celebração
+            celebration.style.display = 'block';
+
+            // Dispara os confetes
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInOut(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                
+                // Confetes de lugares aleatórios
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInOut(0.1, 0.3), y: Math.random() - 0.2 } 
+                }));
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInOut(0.7, 0.9), y: Math.random() - 0.2 } 
+                }));
+            }, 250);
+
+            // Opcional: Tocar música (Browsers bloqueiam autoplay, por isso precisa ser no clique)
+            // var audio = new Audio('link_da_musica.mp3');
+            // audio.play();
+        }
+    </script>
+</body>
+</html>
